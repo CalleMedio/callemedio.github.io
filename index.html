@@ -17,8 +17,9 @@
 <meta name="twitter:title" content="CalleMedio — Software Studio Building SaaS Products">
 <meta name="twitter:description" content="Cloud-native, multi-tenant SaaS for real-world industries. Based in Miami, FL.">
 
-<!-- Favicon (inline SVG data URI) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%23ff7a59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3C/svg%3E">
+<!-- Favicon + brand mark -->
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:image" content="https://callemedio.github.io/assets/logo-512.png">
 
 <!-- JSON-LD Organization -->
 <script type="application/ld+json">
@@ -134,7 +135,12 @@ nav {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
+
+.wordmark .mark { height: 26px; width: auto; display: block; }
 
 .wordmark .calle { color: var(--text); }
 .wordmark .medio {
@@ -427,7 +433,7 @@ footer a:hover { color: var(--text); }
 
 <nav>
   <div class="nav-inner">
-    <a class="wordmark" href="#top" aria-label="CalleMedio home"><span class="calle">Calle</span><span class="medio">Medio</span></a>
+    <a class="wordmark" href="#top" aria-label="CalleMedio home"><img class="mark" src="assets/logo.svg" alt=""><span><span class="calle">Calle</span><span class="medio">Medio</span></span></a>
     <div class="nav-links">
       <a href="#services">What We Do</a>
       <a href="#products">Products</a>
@@ -548,7 +554,7 @@ footer a:hover { color: var(--text); }
 
 <footer>
   <div class="wrap footer-inner">
-    <p><span class="wordmark" style="font-size:1rem;"><span class="calle">Calle</span><span class="medio">Medio</span></span> &middot; Miami, FL</p>
+    <p><span class="wordmark" style="font-size:1rem;"><img class="mark" src="assets/logo.svg" alt="" style="height:18px;"><span><span class="calle">Calle</span><span class="medio">Medio</span></span></span> &middot; Miami, FL</p>
     <p><a href="https://github.com/CalleMedio" target="_blank" rel="noopener">github.com/CalleMedio</a> &middot; &copy; 2026 CalleMedio</p>
   </div>
 </footer>
