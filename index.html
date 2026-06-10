@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalleMedio — Software Studio Building SaaS Products</title>
+<meta name="description" content="CalleMedio is a software studio in Miami, FL crafting cloud-native, multi-tenant SaaS products for real-world industries. Makers of ShellCondo, ShellVendor and Ventis.">
+<meta name="color-scheme" content="dark light">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CalleMedio — Software Studio Building SaaS Products">
+<meta property="og:description" content="Cloud-native, multi-tenant SaaS for real-world industries. Based in Miami, FL.">
+<meta property="og:url" content="https://callemedio.github.io/">
+<meta property="og:site_name" content="CalleMedio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CalleMedio — Software Studio Building SaaS Products">
+<meta name="twitter:description" content="Cloud-native, multi-tenant SaaS for real-world industries. Based in Miami, FL.">
+
+<!-- Favicon (inline SVG data URI) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%23ff7a59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3C/svg%3E">
+
+<!-- JSON-LD Organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CalleMedio",
+  "url": "https://callemedio.github.io/",
+  "description": "Software studio building cloud-native, multi-tenant SaaS products for real-world industries.",
+  "email": "jose.unanue@hotmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Miami",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Jose Unanue",
+    "url": "https://neounanue.github.io",
+    "sameAs": ["https://www.linkedin.com/in/unanue/", "https://github.com/neounanue"]
+  },
+  "sameAs": ["https://github.com/CalleMedio"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0d14;
+  --bg-soft: #11141f;
+  --card: #161a28;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --text: #e8eaf2;
+  --text-muted: #9aa1b5;
+  --accent-1: #6d5cff;
+  --accent-2: #ff7a59;
+  --accent-grad: linear-gradient(135deg, #6d5cff 0%, #a05cff 45%, #ff7a59 100%);
+  --chip-live-bg: rgba(61, 220, 151, 0.12);
+  --chip-live-fg: #3ddc97;
+  --chip-soon-bg: rgba(255, 196, 87, 0.12);
+  --chip-soon-fg: #ffc457;
+  --chip-dev-bg: rgba(109, 92, 255, 0.14);
+  --chip-dev-fg: #a99cff;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fc;
+    --bg-soft: #eef0f8;
+    --card: #ffffff;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --text: #15192b;
+    --text-muted: #5a6275;
+    --chip-live-bg: rgba(16, 163, 107, 0.1);
+    --chip-live-fg: #0e8c5c;
+    --chip-soon-bg: rgba(189, 130, 9, 0.1);
+    --chip-soon-fg: #9a6b00;
+    --chip-dev-bg: rgba(109, 92, 255, 0.1);
+    --chip-dev-fg: #5546d6;
+    --shadow: 0 18px 40px rgba(30, 36, 66, 0.1);
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+
+a { color: inherit; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Nav ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.wordmark .calle { color: var(--text); }
+.wordmark .medio {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+@media (max-width: 640px) { .nav-links { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 120px;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 130%;
+  background:
+    radial-gradient(600px 420px at 22% 30%, rgba(109, 92, 255, 0.32), transparent 70%),
+    radial-gradient(560px 400px at 78% 25%, rgba(255, 122, 89, 0.22), transparent 70%),
+    radial-gradient(500px 380px at 50% 80%, rgba(160, 92, 255, 0.16), transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(26px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.hero .wrap { position: relative; }
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+}
+
+.hero h1 .grad {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p.lede {
+  max-width: 620px;
+  margin: 0 auto 38px;
+  color: var(--text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(109, 92, 255, 0.35);
+}
+.btn-ghost {
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+  color: var(--text);
+}
+
+/* ---------- Sections ---------- */
+section { padding: 88px 0; }
+section.alt { background: var(--bg-soft); }
+
+.kicker {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+h2.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.section-sub { color: var(--text-muted); max-width: 580px; margin-bottom: 48px; }
+
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 30px 26px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent-1) 35%, var(--card-border));
+}
+
+.card .icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-grad);
+  margin-bottom: 18px;
+}
+.card .icon svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+.card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ---------- Products ---------- */
+.products-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.product-card { display: flex; flex-direction: column; gap: 12px; }
+
+.product-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.product-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+
+.chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip.live { background: var(--chip-live-bg); color: var(--chip-live-fg); }
+.chip.soon { background: var(--chip-soon-bg); color: var(--chip-soon-fg); }
+.chip.dev  { background: var(--chip-dev-bg);  color: var(--chip-dev-fg); }
+
+.product-card p { flex: 1; }
+
+.product-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.product-link:hover { text-decoration: underline; text-decoration-color: var(--accent-2); }
+
+/* ---------- About ---------- */
+.about-flex {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: start;
+}
+@media (max-width: 720px) { .about-flex { grid-template-columns: 1fr; } }
+
+.about-mark {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  background: var(--accent-grad);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(109, 92, 255, 0.3);
+}
+
+.about-text p { color: var(--text-muted); margin-bottom: 16px; max-width: 640px; }
+.about-text strong { color: var(--text); }
+
+.about-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+.about-links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 2px solid var(--accent-1);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+.about-links a:hover { border-color: var(--accent-2); }
+
+/* ---------- Contact ---------- */
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 54px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.contact-card h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin-bottom: 12px; }
+.contact-card p { color: var(--text-muted); max-width: 480px; margin: 0 auto 30px; }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--card-border);
+  padding: 34px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+footer p, footer a { color: var(--text-muted); font-size: 0.9rem; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--text); }
+
+/* ---------- Reveal animation ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero .hero-badge { animation: rise 0.7s ease both; }
+.hero h1          { animation: rise 0.7s 0.08s ease both; }
+.hero p.lede      { animation: rise 0.7s 0.16s ease both; }
+.hero .hero-cta   { animation: rise 0.7s 0.24s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-badge, .hero h1, .hero p.lede, .hero .hero-cta { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="wordmark" href="#top" aria-label="CalleMedio home"><span class="calle">Calle</span><span class="medio">Medio</span></a>
+    <div class="nav-links">
+      <a href="#services">What We Do</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="hero-badge">Software Studio &middot; Miami, FL</span>
+    <h1>Software studio building<br><span class="grad">SaaS products</span></h1>
+    <p class="lede">We craft cloud-native, multi-tenant SaaS platforms for real-world industries — from property management to field services.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#products">See Our Products</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <span class="kicker">What We Do</span>
+    <h2 class="section-title">Engineering, end to end</h2>
+    <p class="section-sub">From idea to production: we design, build and operate modern SaaS on a proven stack.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11v9M12 11L4 6.5M12 11l8-4.5"/></svg></div>
+        <h3>SaaS Product Development</h3>
+        <p>Full product lifecycle — discovery, UX, architecture, delivery and iteration — for subscription software businesses.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg></div>
+        <h3>.NET &amp; React Engineering</h3>
+        <p>Robust backends in modern .NET paired with fast, accessible React frontends — typed, tested and maintainable.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 100-9 6 6 0 00-11.4 1.6A4 4 0 007 19h10.5z"/></svg></div>
+        <h3>Azure Cloud Architecture</h3>
+        <p>Cloud-native design on Microsoft Azure: scalable infrastructure, CI/CD pipelines and cost-aware operations.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Multi-Tenant Platforms</h3>
+        <p>Secure tenant isolation, flexible billing and white-label theming — the foundations every serious SaaS needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <span class="kicker">Products</span>
+    <h2 class="section-title">What we're building</h2>
+    <p class="section-sub">Products born from real industry problems, built and operated by CalleMedio.</p>
+    <div class="grid products-grid">
+      <div class="card product-card">
+        <div class="product-top">
+          <span class="product-name">ShellCondo</span>
+          <span class="chip live">Live</span>
+        </div>
+        <p>SaaS platform for HOA &amp; condominium management — helping associations run accounting, residents, amenities and day-to-day operations in one place.</p>
+        <a class="product-link" href="https://www.shellcondo.com" target="_blank" rel="noopener">Visit shellcondo.com &rarr;</a>
+      </div>
+      <div class="card product-card">
+        <div class="product-top">
+          <span class="product-name">ShellVendor</span>
+          <span class="chip soon">Coming Soon</span>
+        </div>
+        <p>Vendor and field-service management SaaS for cleaning, landscaping, plumbing and electrical companies — jobs, crews, clients and invoicing without the paperwork.</p>
+        <span class="product-link">In design</span>
+      </div>
+      <div class="card product-card">
+        <div class="product-top">
+          <span class="product-name">Ventis</span>
+          <span class="chip dev">In Development</span>
+        </div>
+        <p>A censorship-resistant VPN service with traffic obfuscation and voucher-based activation, built so the Latin American diaspora can give family back home private, unrestricted internet access.</p>
+        <span class="product-link">In development</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <span class="kicker">About</span>
+    <h2 class="section-title">A studio with a builder at the helm</h2>
+    <div class="about-flex">
+      <div class="about-mark" aria-hidden="true">CM</div>
+      <div class="about-text">
+        <p>CalleMedio was founded by <strong>Jose Unanue</strong>, a senior software engineer with around <strong>19 years of experience</strong> shipping software across industries. The studio is his umbrella for products that pair solid engineering — .NET, React and Azure — with a focus on industries that still run on spreadsheets and phone calls.</p>
+        <p>Small by design, product-obsessed by nature: every product is built to be operated for years, not demoed for a week.</p>
+        <div class="about-links">
+          <a href="https://neounanue.github.io" target="_blank" rel="noopener">Personal site</a>
+          <a href="https://www.linkedin.com/in/unanue/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/neounanue" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="kicker">Contact</span>
+      <h2>Let's talk</h2>
+      <p>Interested in our products, or have an industry problem that deserves better software? Drop us a line.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:jose.unanue@hotmail.com">jose.unanue@hotmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/CalleMedio" target="_blank" rel="noopener">GitHub Org</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p><span class="wordmark" style="font-size:1rem;"><span class="calle">Calle</span><span class="medio">Medio</span></span> &middot; Miami, FL</p>
+    <p><a href="https://github.com/CalleMedio" target="_blank" rel="noopener">github.com/CalleMedio</a> &middot; &copy; 2026 CalleMedio</p>
+  </div>
+</footer>
+
+</body>
+</html>
