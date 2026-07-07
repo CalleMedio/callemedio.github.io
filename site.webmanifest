@@ -1,0 +1,16 @@
+{
+  "name": "CalleMedio",
+  "short_name": "CalleMedio",
+  "description": "Miami software studio — custom software, SaaS and AI, engineered on .NET and Azure.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#14181f",
+  "icons": [
+    { "src": "/brand/callemedio-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/callemedio-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/callemedio-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
